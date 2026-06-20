@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>广告投放报价执行结算平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">投放结算台</p>
+      <h1>广告投放报价执行结算平台</h1>
+    </div>
+    <button id="refreshBtn" class="icon-button" type="button" title="刷新数据">刷新</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel entry-panel">
+      <h2>新建报价</h2>
+      <form id="quoteForm" class="quote-form">
+        <label>
+          客户名称
+          <input name="clientName" required maxlength="120" value="星河零售">
+        </label>
+        <label>
+          投放活动
+          <input name="campaignName" required maxlength="160" value="夏季短视频推广">
+        </label>
+        <label>
+          投放渠道
+          <select name="channel" required>
+            <option>搜索广告</option>
+            <option>信息流广告</option>
+            <option>短视频广告</option>
+            <option>社交广告</option>
+          </select>
+        </label>
+        <div class="grid-two">
+          <label>
+            开始日期
+            <input name="startDate" type="date" required value="2026-06-20">
+          </label>
+          <label>
+            结束日期
+            <input name="endDate" type="date" required value="2026-06-30">
+          </label>
+        </div>
+        <div class="grid-two">
+          <label>
+            执行单价
+            <input name="unitPrice" type="number" min="0.01" step="0.01" required value="3.60">
+          </label>
+          <label>
+            报价数量
+            <input name="quotedQuantity" type="number" min="1" step="1" required value="18000">
+          </label>
+        </div>
+        <div class="quote-total">
+          <span>报价金额</span>
+          <strong id="quotePreview">¥64,800.00</strong>
+        </div>
+        <button class="primary" type="submit">创建报价</button>
+      </form>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="workspace">
+      <div class="summary-strip">
+        <div>
+          <span>已报价</span>
+          <strong id="quotedCount">0</strong>
+        </div>
+        <div>
+          <span>执行中</span>
+          <strong id="executingCount">0</strong>
+        </div>
+        <div>
+          <span>待确认结算</span>
+          <strong id="pendingCount">0</strong>
+        </div>
+        <div>
+          <span>已确认</span>
+          <strong id="settledCount">0</strong>
+        </div>
+      </div>
+
+      <div id="campaignList" class="campaign-list"></div>
+    </section>
+  </main>
+
+  <template id="campaignTemplate">
+    <article class="campaign-card">
+      <div class="campaign-head">
+        <div>
+          <span class="status-pill"></span>
+          <h3></h3>
+          <p class="meta"></p>
+        </div>
+        <div class="amounts">
+          <span>结算金额</span>
+          <strong class="settlement-amount"></strong>
+        </div>
+      </div>
+      <dl class="metrics">
+        <div><dt>报价金额</dt><dd class="quote-amount"></dd></div>
+        <div><dt>执行单价</dt><dd class="unit-price"></dd></div>
+        <div><dt>报价数量</dt><dd class="quoted-qty"></dd></div>
+        <div><dt>执行数量</dt><dd class="executed-qty"></dd></div>
+      </dl>
+      <form class="execution-form">
+        <label>
+          执行数量
+          <input name="executedQuantity" type="number" min="0" step="1" required>
+        </label>
+        <label>
+          执行说明
+          <input name="executionNote" maxlength="500" placeholder="填写投放来源、异常说明或审批备注">
+        </label>
+        <div class="actions">
+          <button type="submit">保存执行</button>
+          <button type="button" class="settle-btn">生成结算</button>
+          <button type="button" class="confirm-btn">确认结算</button>
+        </div>
+      </form>
+      <p class="note"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

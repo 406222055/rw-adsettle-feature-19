@@ -1,0 +1,43 @@
+2026/06/20 17:59:09 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 17:59:48 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:00:22 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:01:00 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:17:37 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:17:51 main.go:428: GET /
+2026/06/20 18:17:52 main.go:428: GET /api/campaigns
+2026/06/20 18:18:07 main.go:428: POST /api/campaigns
+2026/06/20 18:18:07 main.go:428: PUT /api/campaigns/1/execution
+2026/06/20 18:18:07 main.go:428: POST /api/campaigns/1/settlement
+2026/06/20 18:18:07 main.go:428: POST /api/campaigns/1/confirm
+2026/06/20 18:18:07 main.go:428: GET /api/campaigns
+2026/06/20 18:19:32 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:19:43 main.go:433: GET /
+2026/06/20 18:19:43 main.go:433: GET /api/campaigns
+2026/06/20 18:20:21 main.go:433: POST /api/campaigns
+2026/06/20 18:20:21 main.go:433: PUT /api/campaigns/3/execution
+2026/06/20 18:20:21 main.go:433: POST /api/campaigns/3/settlement
+2026/06/20 18:20:21 main.go:433: POST /api/campaigns/3/confirm
+2026/06/20 18:20:21 main.go:433: GET /api/campaigns
+2026/06/20 18:20:59 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:21:10 main.go:433: GET /api/campaigns
+2026/06/20 18:21:10 main.go:433: GET /
+2026/06/20 18:23:19 main.go:433: GET /
+2026/06/20 18:23:19 main.go:433: GET /styles.css
+2026/06/20 18:23:19 main.go:433: GET /app.js
+2026/06/20 18:23:19 main.go:433: GET /api/campaigns
+2026/06/20 18:23:19 main.go:433: GET /favicon.ico
+2026/06/20 18:27:25 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:27:35 main.go:433: GET /
+2026/06/20 18:27:35 main.go:433: GET /api/campaigns
+2026/06/20 18:27:50 main.go:433: POST /api/campaigns
+2026/06/20 18:27:50 main.go:433: PUT /api/campaigns/3/execution
+2026/06/20 18:27:50 main.go:433: POST /api/campaigns/3/settlement
+2026/06/20 18:27:50 main.go:433: POST /api/campaigns/3/confirm
+2026/06/20 18:27:50 main.go:433: GET /api/campaigns
+2026/06/20 18:28:09 main.go:82: listening on http://127.0.0.1:8096
+2026/06/20 18:28:20 main.go:433: GET /
+2026/06/20 18:28:20 main.go:433: GET /api/campaigns
+2026/06/20 18:32:08 main.go:433: GET /
+2026/06/20 18:32:08 main.go:433: GET /styles.css
+2026/06/20 18:32:08 main.go:433: GET /app.js
+2026/06/20 18:32:08 main.go:433: GET /api/campaigns

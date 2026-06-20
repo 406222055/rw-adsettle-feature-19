@@ -1,0 +1,42 @@
+{
+  "nextId": 3,
+  "campaigns": [
+    {
+      "id": 1,
+      "clientName": "北辰生鲜",
+      "campaignName": "六月搜索投放",
+      "channel": "搜索广告",
+      "startDate": "2026-06-10",
+      "endDate": "2026-06-24",
+      "unitPrice": 4.8,
+      "quotedQuantity": 12000,
+      "quoteAmount": 57600,
+      "executedQuantity": 9800,
+      "executionNote": "已完成截至昨日的搜索点击交付。",
+      "settlementAmount": 47040,
+      "settlementStatus": "pending",
+      "status": "executing",
+      "createdAt": "2026-06-20T08:28:09.6747509Z",
+      "updatedAt": "2026-06-20T08:28:09.6747509Z"
+    },
+    {
+      "id": 2,
+      "clientName": "都会健身",
+      "campaignName": "会员 App 召回投放",
+      "channel": "信息流广告",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-18",
+      "unitPrice": 2.2,
+      "quotedQuantity": 30000,
+      "quoteAmount": 66000,
+      "executedQuantity": 31500,
+      "executionNote": "超量投放已由客户经理确认。",
+      "settlementAmount": 69300,
+      "settlementStatus": "confirmed",
+      "status": "settled",
+      "createdAt": "2026-06-17T08:28:09.6747509Z",
+      "updatedAt": "2026-06-20T08:28:09.6747509Z",
+      "settledAt": "2026-06-20T08:28:09.6747509Z"
+    }
+  ]
+}
