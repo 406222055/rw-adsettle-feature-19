@@ -1,5 +1,5 @@
 {
-  "nextId": 3,
+  "nextId": 7,
   "campaigns": [
     {
       "id": 1,
@@ -37,6 +37,78 @@
       "createdAt": "2026-06-17T08:28:09.6747509Z",
       "updatedAt": "2026-06-20T08:28:09.6747509Z",
       "settledAt": "2026-06-20T08:28:09.6747509Z"
+    },
+    {
+      "id": 3,
+      "clientName": "星河零售",
+      "campaignName": "夏季短视频推广",
+      "channel": "搜索广告",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-30",
+      "unitPrice": 3.6,
+      "quotedQuantity": 18000,
+      "quoteAmount": 64800,
+      "executedQuantity": 0,
+      "executionNote": "",
+      "settlementAmount": 0,
+      "settlementStatus": "none",
+      "status": "executing",
+      "createdAt": "2026-06-21T03:47:59.8480791Z",
+      "updatedAt": "2026-06-21T03:50:53.7775719Z"
+    },
+    {
+      "id": 4,
+      "clientName": "TestClient",
+      "campaignName": "ManualStartTest1",
+      "channel": "Search",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-30",
+      "unitPrice": 3.5,
+      "quotedQuantity": 10000,
+      "quoteAmount": 35000,
+      "executedQuantity": 0,
+      "executionNote": "",
+      "settlementAmount": 0,
+      "settlementStatus": "none",
+      "status": "executing",
+      "createdAt": "2026-06-21T03:56:03.3320844Z",
+      "updatedAt": "2026-06-21T03:56:03.3828063Z"
+    },
+    {
+      "id": 5,
+      "clientName": "TestClient",
+      "campaignName": "OutOfRangeTest",
+      "channel": "Search",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-10",
+      "unitPrice": 2,
+      "quotedQuantity": 5000,
+      "quoteAmount": 10000,
+      "executedQuantity": 0,
+      "executionNote": "",
+      "settlementAmount": 0,
+      "settlementStatus": "none",
+      "status": "quoted",
+      "createdAt": "2026-06-21T03:56:20.8167033Z",
+      "updatedAt": "2026-06-21T03:56:20.8167033Z"
+    },
+    {
+      "id": 6,
+      "clientName": "TestClient",
+      "campaignName": "CompatSaveExecTest",
+      "channel": "Feed",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-30",
+      "unitPrice": 4,
+      "quotedQuantity": 8000,
+      "quoteAmount": 32000,
+      "executedQuantity": 1500,
+      "executionNote": "Compatibility test",
+      "settlementAmount": 6000,
+      "settlementStatus": "pending",
+      "status": "executing",
+      "createdAt": "2026-06-21T03:56:38.2268217Z",
+      "updatedAt": "2026-06-21T03:56:38.2847277Z"
     }
   ]
 }

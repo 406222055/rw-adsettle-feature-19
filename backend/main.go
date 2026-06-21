@@ -232,6 +232,8 @@ func (s *Store) handleCampaignByID(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case r.Method == http.MethodPut && action == "execution":
 		s.updateExecution(w, r, id)
+	case r.Method == http.MethodPost && action == "start":
+		s.startExecution(w, id)
 	case r.Method == http.MethodPost && action == "settlement":
 		s.generateSettlement(w, id)
 	case r.Method == http.MethodPost && action == "confirm":
@@ -239,6 +241,59 @@ func (s *Store) handleCampaignByID(w http.ResponseWriter, r *http.Request) {
 	default:
 		writeJSON(w, http.StatusNotFound, ErrorResponse{Error: "资源不存在"})
 	}
+}
+
+func (s *Store) startExecution(w http.ResponseWriter, id int64) {
+	now := time.Now().UTC()
+	s.mu.Lock()
+	item, ok := s.findLocked(id)
+	if !ok {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusNotFound, ErrorResponse{Error: "投放活动不存在"})
+		return
+	}
+	if item.Status != "quoted" {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusBadRequest, ErrorResponse{Error: "当前活动状态不是已报价，无法手动切换执行中"})
+		return
+	}
+
+	today := now.Format("2006-01-02")
+	todayTime, _ := time.Parse("2006-01-02", today)
+	startTime, err := time.Parse("2006-01-02", item.StartDate)
+	if err != nil {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusInternalServerError, ErrorResponse{Error: "活动开始日期格式错误"})
+		return
+	}
+	endTime, err := time.Parse("2006-01-02", item.EndDate)
+	if err != nil {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusInternalServerError, ErrorResponse{Error: "活动结束日期格式错误"})
+		return
+	}
+
+	if todayTime.Before(startTime) {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusBadRequest, ErrorResponse{Error: fmt.Sprintf("当前日期未到投放周期，投放开始日期为 %s", item.StartDate)})
+		return
+	}
+	if todayTime.After(endTime) {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusBadRequest, ErrorResponse{Error: fmt.Sprintf("当前日期已超出投放周期，投放结束日期为 %s", item.EndDate)})
+		return
+	}
+
+	item.Status = "executing"
+	item.UpdatedAt = now
+	updated := *item
+	err = s.saveLocked()
+	s.mu.Unlock()
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, ErrorResponse{Error: "状态切换保存失败"})
+		return
+	}
+	writeJSON(w, http.StatusOK, updated)
 }
 
 func (s *Store) updateExecution(w http.ResponseWriter, r *http.Request, id int64) {

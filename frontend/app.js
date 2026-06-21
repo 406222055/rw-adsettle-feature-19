@@ -95,6 +95,9 @@ function renderCampaign(item) {
   qty.disabled = disabled;
   note.disabled = disabled;
   executionForm.querySelector("button[type='submit']").disabled = disabled;
+  const startBtn = node.querySelector(".start-btn");
+  startBtn.style.display = item.status === "quoted" ? "" : "none";
+  startBtn.disabled = disabled;
   node.querySelector(".settle-btn").disabled = disabled || !item.executedQuantity;
   node.querySelector(".confirm-btn").disabled = item.status !== "settlement_pending";
 
@@ -109,6 +112,20 @@ function renderCampaign(item) {
         })
       });
       showMessage("执行数据已保存。");
+      await loadCampaigns();
+    } catch (error) {
+      showMessage(error.message, true);
+    }
+  });
+
+  startBtn.addEventListener("click", async () => {
+    const confirmed = window.confirm(
+      `确认将活动"${item.campaignName}"标记为执行中？\n\n当前日期需在投放周期（${item.startDate} 至 ${item.endDate}）内才可切换。`
+    );
+    if (!confirmed) return;
+    try {
+      await request(`/api/campaigns/${item.id}/start`, { method: "POST", body: "{}" });
+      showMessage("活动已切换为执行中。");
       await loadCampaigns();
     } catch (error) {
       showMessage(error.message, true);

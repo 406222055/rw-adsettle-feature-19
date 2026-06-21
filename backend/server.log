@@ -41,3 +41,39 @@
 2026/06/20 18:32:08 main.go:433: GET /styles.css
 2026/06/20 18:32:08 main.go:433: GET /app.js
 2026/06/20 18:32:08 main.go:433: GET /api/campaigns
+2026/06/21 11:44:54 main.go:82: listening on http://127.0.0.1:8096
+2026/06/21 11:44:54 main.go:84: listen tcp 127.0.0.1:8096: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/21 11:46:21 main.go:82: listening on http://127.0.0.1:8096
+2026/06/21 11:46:21 main.go:84: listen tcp 127.0.0.1:8096: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/21 11:47:07 main.go:82: listening on http://127.0.0.1:8096
+2026/06/21 11:47:07 main.go:84: listen tcp 127.0.0.1:8096: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/21 11:47:44 main.go:82: listening on http://127.0.0.1:8096
+2026/06/21 11:47:44 main.go:488: GET /api/campaigns
+2026/06/21 11:47:51 main.go:488: GET /api/campaigns
+2026/06/21 11:47:55 main.go:488: GET /
+2026/06/21 11:47:55 main.go:488: GET /styles.css
+2026/06/21 11:47:55 main.go:488: GET /app.js
+2026/06/21 11:47:55 main.go:488: GET /api/campaigns
+2026/06/21 11:47:55 main.go:488: GET /@vite/client
+2026/06/21 11:47:59 main.go:488: POST /api/campaigns
+2026/06/21 11:47:59 main.go:488: GET /api/campaigns
+2026/06/21 11:48:52 main.go:82: listening on http://127.0.0.1:8096
+2026/06/21 11:48:52 main.go:84: listen tcp 127.0.0.1:8096: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/21 11:50:26 main.go:82: listening on http://127.0.0.1:8196
+2026/06/21 11:50:36 main.go:488: GET /
+2026/06/21 11:50:36 main.go:488: GET /styles.css
+2026/06/21 11:50:36 main.go:488: GET /app.js
+2026/06/21 11:50:36 main.go:488: GET /api/campaigns
+2026/06/21 11:50:36 main.go:488: GET /@vite/client
+2026/06/21 11:50:53 main.go:488: POST /api/campaigns/3/start
+2026/06/21 11:50:53 main.go:488: GET /api/campaigns
+2026/06/21 11:55:38 main.go:82: listening on http://127.0.0.1:8196
+2026/06/21 11:55:48 main.go:488: GET /api/campaigns
+2026/06/21 11:56:03 main.go:488: POST /api/campaigns
+2026/06/21 11:56:03 main.go:488: POST /api/campaigns/4/start
+2026/06/21 11:56:20 main.go:488: POST /api/campaigns/4/start
+2026/06/21 11:56:20 main.go:488: POST /api/campaigns
+2026/06/21 11:56:20 main.go:488: POST /api/campaigns/5/start
+2026/06/21 11:56:38 main.go:488: POST /api/campaigns
+2026/06/21 11:56:38 main.go:488: PUT /api/campaigns/6/execution
+2026/06/21 11:56:59 main.go:488: POST /api/campaigns/5/start
